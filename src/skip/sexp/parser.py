@@ -105,7 +105,11 @@ class ParsedValue(AccessesTree):
         if isinstance(val, sexpdata.Symbol):
             return str(val.value())
         return str(val)
-    
+
+    # Provide a method for sexpdata.py RPH
+    def __to_lisp_as__(self):
+        return ParsedValue.toString(self)
+
     @classmethod 
     def toSafeAttributeKey(cls, val:str):
         val = cls.AttribInvalidCharsRe.sub('_', val)
