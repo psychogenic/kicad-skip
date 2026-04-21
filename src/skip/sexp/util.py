@@ -9,13 +9,13 @@ import re
 import logging 
 log = logging.getLogger(__name__)
 MaxLineLength = 255*3
-def loadTree(fpath:str):
-    with open(fpath, 'r') as f:
+def loadTree(fpath:str, encoding=None):
+    with open(fpath, 'r', encoding=encoding) as f:
         return sexpdata.loads(f.read())
 
-def writeTree(fpath:str, tree):
+def writeTree(fpath:str, tree, encoding=None):
     remove_nones(tree)
-    with open(fpath, 'w') as f:
+    with open(fpath, 'w', encoding=encoding) as f:
         # no way to pretty print this what the fuck?
         # lines get too long with some schems, when it's all 
         # clumped into a bunch
