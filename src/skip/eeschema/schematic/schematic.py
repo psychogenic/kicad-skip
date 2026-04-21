@@ -74,19 +74,21 @@ class Schematic(SourceFile):
         and use 'em.
         sch.symbol.C42.dnp = True
         '''
-    def __init__(self, filepath:str):
+    def __init__(self, filepath:str, encoding=None):
         '''
             c'tor for the schematic object, gateway to everything in the 
             kicad_sch file.
             
             @param filepath: path/to/schematic.kicad_sch
+            @param encoding: optional encoding to use when reading/writing file. 
+                             If None, uses default.
             
             This is the main handle to a schematic sheet.
             
             @note: No checking is done at all.  If the file DNE, it dies.  
             If it's not a kicad schematic... who knows.
         '''
-        super().__init__(filepath)
+        super().__init__(filepath, encoding=encoding)
     
     @classmethod
     def dedicated_collections_by_type(cls):

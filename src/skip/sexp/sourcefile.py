@@ -72,13 +72,15 @@ import logging
 log = logging.getLogger(__name__)
 
 class SourceFile:
-    def __init__(self, filepath:str):
+    def __init__(self, filepath:str, encoding=None):
         '''
             c'tor for the sexprdata sourced objects, 
             baseclass for specifically oriented file types (e.g. kicad_sch 
             schematics).
             
             @param filepath: path/to/source.blah
+            @param encoding: optional encoding to use when reading/writing file.
+                             If None, uses default.
             
             @note: No checking is done at all.  If the file DNE, it dies.  
             If it's not a the kind of file we expect... who knows.
@@ -86,7 +88,7 @@ class SourceFile:
         self.tree = None
         self._added_attribs = []
         self._dedicatedWrappers = dict()
-        self.read(filepath)
+        self.read(filepath, encoding=encoding)
         
     @property 
     def filepath(self):
@@ -136,7 +138,7 @@ class SourceFile:
         
         return None 
     
-    def read(self, filepath:str):
+    def read(self, filepath:str, encoding=None):
         '''
             Read in a kicad_sch file.
             @param filepath: path/to/schematic.kicad_sch
@@ -148,7 +150,7 @@ class SourceFile:
         
         # load the tree from the file
         self._filepath = filepath    
-        self.tree = loadTree(filepath)
+        self.tree = loadTree(filepath, encoding=encoding)
         
         if len(self._added_attribs):
             # we've generated attribs, this is a reload/fresh load
@@ -227,7 +229,7 @@ class SourceFile:
             setattr(self, ent_type, coll_type(self, []))
         
     
-    def write(self, fpath:str):
+    def write(self, fpath:str, encoding=None):
         '''
             Write current schematic tree to file.
             @param fpath: path/to/output.kicad_sch
@@ -237,7 +239,7 @@ class SourceFile:
         if not self.will_write(fpath):
             log.info(f"Write to '{fpath}' aborted")
             return
-        writeTree(fpath, self.tree)
+        writeTree(fpath, tree=self.tree, encoding=encoding)
         log.info(f"Wrote tree to {fpath}")
         
     
