@@ -22,7 +22,7 @@ def writeTree(fpath:str, tree):
         as_str = sexpdata.dumps(tree)
         for elname in ['property', 'symbol', 'wire', 'data', 'label', 
                        'global_label', 'text', 'junction', 'polyline', 'rectangle', 'xy']:
-            as_str = re.sub(f'\(\s*{elname}', f'\n\n({elname}', as_str)
+            as_str = re.sub(fr'\(\s*{elname}', f'\n\n({elname}', as_str)
             
         out_lines = []
         for aline in as_str.split('\n'):
